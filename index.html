@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Swear Map</title>
+    <style>
+        body {
+            background-color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            margin: 0;
+        }
+
+        /* This keeps the buttons in a neat row */
+        .grid-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .button-tray {
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 5px 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .swear-btn {
+            border: 4px solid #333;
+            border-radius: 12px;
+            width: 140px;
+            height: 180px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            transition: transform 0.1s, box-shadow 0.1s;
+            outline: none;
+        }
+
+        /* Press effect for all buttons */
+        .swear-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0px 2px 0px #333, 0px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Common text styles */
+        .symbol {
+            font-family: "Times New Roman", Times, serif; 
+            font-size: 80px;
+            font-weight: bold;
+            line-height: 0.9;
+        }
+
+        .atomic-number {
+            font-size: 32px;
+            color: #000;
+        }
+
+        .name {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            color: #000;
+        }
+
+        /* SPECIFIC BUTTON COLORS */
+        .red-btn { 
+            background-color: #d92b3a; 
+            box-shadow: 0px 6px 0px #8b1c26; 
+        }
+        .red-btn .symbol { color: #ffff00; } /* Yellow Fb text */
+
+        .cyan-btn { 
+            background-color: #0086d9; 
+            box-shadow: 0px 6px 0px #1d5b80; 
+        }
+        .cyan-btn .symbol { color: #ffffff; } /* White Aa text */
+
+    </style>
+</head>
+<body>
+
+    <div class="grid-container">
+
+        <div class="button-tray">
+            <button class="swear-btn red-btn" onclick="playAudio('sound1')">
+                <div class="symbol">Fb</div>
+                <div class="atomic-number">103</div>
+                <div class="name">Fucking<br>Blert</div>
+            </button>
+        </div>
+
+        <div class="button-tray">
+            <button class="swear-btn cyan-btn" onclick="playAudio('sound2')">
+                <div class="symbol">Aa</div>
+                <div class="atomic-number">105</div>
+                <div class="name">Arl<br>Arse</div>
+            </button>
+        </div>
+
+    </div>
+
+    <audio id="sound1" src="FUCKING_BLERT.mp3"></audio>
+    <audio id="sound2" src="ARL_ARSE.mp3"></audio>
+
+    <script>
+        function playAudio(id) {
+            const audio = document.getElementById(id);
+            audio.currentTime = 0; 
+            audio.play();
+        }
+    </script>
+
+</body>
+</html>
